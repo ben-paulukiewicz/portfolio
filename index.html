@@ -31,6 +31,9 @@ header b{font:30px "Jersey 10",monospace;color:var(--white);text-shadow:3px 3px 
 header nav{display:flex;gap:clamp(10px,3vw,26px)}
 header nav a{font:14px "DotGothic16",monospace;color:var(--white);text-decoration:none;padding:12px 2px}
 header nav a:hover{color:var(--brassH)}
+header b{flex:1 1 auto;min-width:0;line-height:1.05}
+header nav{flex:none}
+@media(max-width:640px){header{padding:10px 14px;gap:10px;background:linear-gradient(var(--teal) 70%,#00808000)}header b{font-size:20px}header nav{gap:12px}header nav a{font-size:13px;padding:10px 0}}
 </style>
 <header><b>Benedict Paulukiewicz MPhil BSc (Hons) MRSB</b><nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
 
@@ -56,10 +59,12 @@ header nav a:hover{color:var(--brassH)}
 .slide::before{content:"";position:absolute;right:3%;top:10%;width:calc(var(--u)*2);height:calc(var(--u)*5);background:#c7ecff;box-shadow:calc(var(--u)*-3) calc(var(--u)*3) 0 #c7ecff}
 .slide.held{cursor:default}
 .slide::after{content:"";position:absolute;inset:calc(var(--u)*-1);background:#0f1a33;opacity:var(--shade,0);pointer-events:none}
-.lab{display:flex;flex-direction:column;gap:4px;padding:6% 7%;color:var(--navy);background:var(--white);box-shadow:0 0 0 3px var(--navy)}
+.lab{display:flex;flex-direction:column;gap:4px;padding:6% 7%;min-height:0;overflow:hidden;color:var(--navy);background:var(--white);box-shadow:0 0 0 3px var(--navy)}
 .no{font:clamp(12px,2.2cqw,14px) "DotGothic16",monospace;color:var(--plum)}
-.lab h3{font-size:clamp(26px,7.4cqw,50px)}
-.lab p{margin:2px 0 0;font-size:clamp(13px,2.3cqw,16px);line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.lab h3{font-size:clamp(22px,7.4cqw,50px)}
+.slide{grid-template-rows:minmax(0,1fr)}
+@media(max-width:599px){.slide{grid-template-columns:56% minmax(0,1fr);padding:4%;gap:3%}.lab{padding:8% 8%}.slide .lab p{-webkit-line-clamp:5}.intro p{font-size:16px}}
+.lab p{margin:2px 0 0;font-size:clamp(13px,2.3cqw,16px);line-height:1.3;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
 .more{margin-top:auto;align-self:flex-start}
 .sw{position:relative;display:grid;place-items:center}
 .sw>*{grid-area:1/1}
@@ -227,7 +232,8 @@ const clamp=x=>x<0?0:x>1?1:x,lerp=(a,b,t)=>a+(b-a)*t,q=(v,s)=>Math.round(v/s)*s;
 
 function layout(){
  vw=innerWidth;vh=stage.clientHeight||innerHeight;
- W=Math.min(720,vw*.9,vh*.6*1.8);H=W/1.8;
+const AR=vw<600?1.15:1.8;
+W=Math.min(720,vw*.9,vh*.6*AR);H=W/AR;
  const boxW=Math.min(vw*.96,W*1.02),u=boxW/96,U=Math.max(3,Math.round(u));
  document.documentElement.style.setProperty("--u",Math.max(3,Math.round(W/170))+"px");
  const rs=boxW*.8/W,hr=H*rs,off=Math.max(10,Math.min(26,hr*.16));
