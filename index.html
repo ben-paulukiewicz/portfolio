@@ -7,18 +7,18 @@
 <meta content="A pixel-art portfolio website styled as a wooden microscope slide box on a teal 1990s-desktop background. Scrolling lifts each glass slide out of the box to show a project title, picture and short description; pressing More drops the slide onto a pixel microscope's stage under its clips and zooms through the eyepiece into the project details, shown in a retro window.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Silkscreen&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;700&family=Pixelify+Sans:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* Daylight teal: 1990s desktop teal, white bench, walnut box, orange brass, blue glass, navy pixel outlines */
 :root{color-scheme:light;--teal:#008080;--navy:#1d2b53;--white:#fff1e8;--brass:#ffa300;--brassH:#ffec27;--brassD:#ab5236;--glass:#29adff;--pink:#ff77a8;--plum:#7e2553;--u:4px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-snap-type:y proximity}
-body{margin:0;background:var(--teal);color:var(--white);font:17px/1.5 "Pixelify Sans",ui-monospace,monospace;overflow-x:clip}
+body{margin:0;background:var(--teal);color:var(--white);font:17px/1.55 "Atkinson Hyperlegible Mono",ui-monospace,monospace;}
 h1,h2,h3{font-family:"Pixelify Sans",ui-monospace,monospace;font-weight:700;line-height:1.05;margin:0}
 svg.px{shape-rendering:crispEdges;image-rendering:pixelated;display:block}
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:3px dashed var(--brassH);outline-offset:3px}
-.pbtn{font-family:Silkscreen,monospace;font-size:14px;min-height:40px;padding:6px 16px;border:0;color:var(--navy);background:var(--brass);box-shadow:0 0 0 3px var(--navy),inset -3px -3px 0 var(--brassD),inset 3px 3px 0 var(--brassH)}
+.pbtn{font-family:"Atkinson Hyperlegible Mono",monospace;font-size:14px;min-height:40px;padding:6px 16px;border:0;color:var(--navy);background:var(--brass);box-shadow:0 0 0 3px var(--navy),inset -3px -3px 0 var(--brassD),inset 3px 3px 0 var(--brassH)}
 .pbtn:active{box-shadow:0 0 0 3px var(--navy),inset 3px 3px 0 var(--brassD);transform:translate(1px,1px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -27,9 +27,9 @@ button{font:inherit;cursor:pointer}
 
 <style>
 header{position:fixed;inset:0 0 auto;z-index:60;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px clamp(16px,4vw,40px)}
-header b{font:20px Silkscreen,monospace;color:var(--white);text-shadow:3px 3px 0 var(--navy)}
+header b{font:20px "Atkinson Hyperlegible Mono",monospace;color:var(--white);text-shadow:3px 3px 0 var(--navy)}
 header nav{display:flex;gap:clamp(10px,3vw,26px)}
-header nav a{font:14px Silkscreen,monospace;color:var(--white);text-decoration:none;padding:12px 2px}
+header nav a{font:14px "Atkinson Hyperlegible Mono",monospace;color:var(--white);text-decoration:none;padding:12px 2px}
 header nav a:hover{color:var(--brassH)}
 </style>
 <header><b>Benedict Paulukiewicz MPhil BSc (Hons) MRSB</b><nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
@@ -43,12 +43,12 @@ header nav a:hover{color:var(--brassH)}
 .intro h1{font-size:clamp(40px,7vw,64px);text-shadow:4px 4px 0 var(--navy)}
 .intro p{margin:14px auto 0;max-width:32em;font-size:18px}
 .intro small{display:block;margin-top:8px;font-size:13px;color:#d4f0ec}
-.hint{position:absolute;z-index:250;left:50%;transform:translateX(-50%);font:13px Silkscreen,monospace;color:var(--navy);white-space:nowrap}
+.hint{position:absolute;z-index:250;left:50%;transform:translateX(-50%);font:13px "Atkinson Hyperlegible Mono",monospace;color:var(--navy);white-space:nowrap}
 .hint i{display:inline-block;font-style:normal;animation:bob 1s steps(2) infinite}
 @keyframes bob{50%{transform:translateY(3px)}}
 .bk,.fr{position:absolute}
 .bk{z-index:1}.fr{z-index:200}
-.plate{position:absolute;z-index:201;text-align:center;color:var(--navy);font:13px/1.2 Silkscreen,monospace;transform:translate(-50%,-50%);white-space:nowrap}
+.plate{position:absolute;z-index:201;text-align:center;color:var(--navy);font:13px/1.2 "Atkinson Hyperlegible Mono",monospace;transform:translate(-50%,-50%);white-space:nowrap}
 .plate span{display:block;font-size:11px;opacity:.85}
 
 .slide{position:absolute;left:0;top:0;container-type:inline-size;will-change:transform;transform-origin:50% 50%;display:grid;grid-template-columns:46% minmax(0,1fr);padding:3.2%;gap:2%;cursor:pointer;
@@ -57,7 +57,7 @@ header nav a:hover{color:var(--brassH)}
 .slide.held{cursor:default}
 .slide::after{content:"";position:absolute;inset:calc(var(--u)*-1);background:#0f1a33;opacity:var(--shade,0);pointer-events:none}
 .lab{display:flex;flex-direction:column;gap:4px;padding:6% 7%;color:var(--navy);background:var(--white);box-shadow:0 0 0 3px var(--navy)}
-.no{font:clamp(12px,2.2cqw,14px) Silkscreen,monospace;color:var(--plum)}
+.no{font:clamp(12px,2.2cqw,14px) "Atkinson Hyperlegible Mono",monospace;color:var(--plum)}
 .lab h3{font-size:clamp(20px,5.6cqw,38px)}
 .lab p{margin:2px 0 0;font-size:clamp(13px,2.3cqw,16px);line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .more{margin-top:auto;align-self:flex-start}
@@ -87,8 +87,8 @@ header nav a:hover{color:var(--brassH)}
 <style>
 .sec{padding:clamp(64px,10vw,120px) clamp(16px,5vw,48px)}
 .win{max-width:1000px;margin:auto;background:var(--white);color:var(--navy);box-shadow:0 0 0 var(--u) var(--navy),calc(var(--u)*3) calc(var(--u)*3) 0 var(--u) rgba(15,26,51,.4)}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 8px 6px 14px;background:var(--navy);color:var(--white);font:14px Silkscreen,monospace}
-.bar .x{width:44px;height:36px;border:0;background:var(--white);color:var(--navy);font:16px Silkscreen,monospace;box-shadow:inset -3px -3px 0 #c2c3c7}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 8px 6px 14px;background:var(--navy);color:var(--white);font:14px "Atkinson Hyperlegible Mono",monospace}
+.bar .x{width:44px;height:36px;border:0;background:var(--white);color:var(--navy);font:16px "Atkinson Hyperlegible Mono",monospace;box-shadow:inset -3px -3px 0 #c2c3c7}
 .wb{padding:clamp(20px,4vw,40px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(24px,4vw,48px)}
 .wb h2{font-size:clamp(34px,5vw,48px);color:var(--plum)}
 .wb p{margin:0 0 14px;max-width:62ch}
@@ -135,7 +135,7 @@ header nav a:hover{color:var(--brassH)}
 #notes .wb{display:block}
 #notes a{color:var(--plum);text-decoration-thickness:2px;text-underline-offset:3px}
 #notes a:hover{color:var(--navy)}
-#notes .meta{font:13px Silkscreen,monospace;color:var(--plum);margin:0 0 8px}
+#notes .meta{font:13px "Atkinson Hyperlegible Mono",monospace;color:var(--plum);margin:0 0 8px}
 #notes .kind{font-size:20px;color:var(--plum);margin:6px 0 16px}
 #notes dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;margin:18px 0 0;padding-top:14px;border-top:3px dotted #83769c}
 #notes dt{color:var(--plum)}#notes dd{margin:0}
